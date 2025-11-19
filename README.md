@@ -1,8 +1,3 @@
-Yes — GitHub renders README files **perfectly** when you wrap technical sections (like folder structure, code, or commands) inside proper **markdown code blocks** using triple backticks ```.
-
-Here is a **professional, clean, code-formatted README** that will display beautifully on GitHub.
-
----
 
 # 🌊 **Ocean Hydration Reminder**
 
