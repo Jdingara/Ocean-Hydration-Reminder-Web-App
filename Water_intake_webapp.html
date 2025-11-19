@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ocean Hydration Reminder</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(to bottom, #5fc9f3, #024a72);
+    color: #e9faff;
+    text-align: center;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 40px 50px;
+    border-radius: 25px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0px 10px 25px rgba(0,0,0,0.25);
+    width: 350px;
+    animation: fadein 1.5s ease;
+  }
+
+  @keyframes fadein {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  h1 {
+    margin: 0 0 20px;
+    font-size: 32px;
+    letter-spacing: 1px;
+  }
+
+  .shark {
+    width: 170px;
+    animation: swim 3.5s infinite ease-in-out;
+  }
+
+  @keyframes swim {
+    0% { transform: translateX(-15px); }
+    50% { transform: translateX(15px); }
+    100% { transform: translateX(-15px); }
+  }
+
+  select, button {
+    width: 100%;
+    padding: 15px;
+    font-size: 16px;
+    border-radius: 12px;
+    border: none;
+    margin-top: 15px;
+    font-weight: 600;
+  }
+
+  select {
+    background: #ffffff;
+    color: #003649;
+  }
+
+  .btn-start {
+    background: #006d8f;
+    color: white;
+    cursor: pointer;
+  }
+
+  .btn-start:hover {
+    background: #0092c2;
+  }
+
+  .btn-stop {
+    background: #a30000;
+    color: white;
+    cursor: pointer;
+  }
+
+  .btn-stop:hover {
+    background: #cc0000;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <img src="https://cdn-icons-png.flaticon.com/512/616/616408.png" class="shark" />
+
+    <h1>Hydration Reminder</h1>
+
+    <select id="intervalSelect">
+      <option value="30">Every 30 minutes</option>
+      <option value="60">Every 1 hour</option>
+      <option value="120">Every 2 hours</option>
+    </select>
+
+    <button class="btn-start" onclick="startReminder()">Start Reminder</button>
+    <button class="btn-stop" onclick="stopReminder()">Stop</button>
+  </div>
+
+<script>
+let reminderInterval;
+
+function startReminder() {
+  Notification.requestPermission().then(permission => {
+    if (permission !== "granted") {
+      alert("Enable notifications to receive hydration alerts.");
+      return;
+    }
+
+    const minutes = document.getElementById("intervalSelect").value;
+
+    if (reminderInterval) clearInterval(reminderInterval);
+
+    reminderInterval = setInterval(() => {
+      showSharkNotification();
+    }, minutes * 60 * 1000);
+
+    showSharkNotification();
+    alert("Reminder activated! Stay hydrated.");
+  });
+}
+
+function stopReminder() {
+  clearInterval(reminderInterval);
+  alert("Reminder stopped.");
+}
+
+function playSound() {
+  const audio = new Audio('https://www.fesliyanstudios.com/play-mp3/4381');
+  audio.play();
+}
+
+function showSharkNotification() {
+  playSound();
+  new Notification("🦈 Shark Reminder", {
+    body: "Time to drink water! Keep your body fresh.",
+    icon: "https://cdn-icons-png.flaticon.com/512/616/616408.png"
+  });
+}
+</script>
+</body>
+</html>
